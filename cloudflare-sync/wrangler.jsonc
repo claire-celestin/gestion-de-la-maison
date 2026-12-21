@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gestion-de-la-maison-sync",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-21",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "gestion-de-la-maison",
+      "database_id": "9be12bbc-4e79-462e-a02e-36a350af1c3b"
+    }
+  ]
+}
+

@@ -2,19 +2,23 @@
 
 Application personnelle de gestion des stocks, des courses, des menus et des recettes.
 
-## Données
+## Données et synchronisation
 
-Les données sont enregistrées automatiquement dans le stockage local du navigateur sur cet ordinateur. Elles ne sont envoyées à aucun service en ligne et ne se synchronisent pas avec le téléphone. Pour les sauvegarder, cliquez sur le bouton 💾 en haut de l’application et téléchargez le fichier JSON. Le même bouton permet de restaurer une sauvegarde.
+Les modifications sont enregistrées localement dans le navigateur. Elles sont partagées entre appareils uniquement quand vous appuyez sur le nuage, grâce à une base Cloudflare D1 et un Worker dans `cloudflare-sync/`. L’application ne synchronise rien automatiquement à l’ouverture ni pendant l’édition.
 
-`initial-data.js` fournit les données de départ lorsqu’un navigateur ne possède encore aucune donnée. Il ne remplace pas un état local déjà enregistré.
+Les données partagées sont accessibles à toute personne qui connaît le lien de l’application ; le Worker ne demande pas de mot de passe. Le dépôt et le site GitHub Pages sont publics. Une sauvegarde JSON reste disponible avec le bouton 💾.
 
-## Générer les fichiers statiques
+## Publier le site
 
-Dans le dossier `application-pc/`, exécuter :
+Le workflow GitHub Actions `.github/workflows/pages.yml` construit l’application depuis `application-pc/` et la publie automatiquement sur GitHub Pages à chaque mise à jour de `main`.
+
+## Worker Cloudflare
+
+Le Worker et le schéma D1 sont dans `cloudflare-sync/`. Pour publier le Worker :
 
 ```sh
-npm run build
+pnpm dlx wrangler deploy --config cloudflare-sync/wrangler.jsonc
 ```
 
-Les fichiers sont générés dans `application-pc/dist/`.
+La base D1 `gestion-de-la-maison` contient un seul état JSON partagé. Elle est séparée des autres bases Cloudflare du compte.
 
