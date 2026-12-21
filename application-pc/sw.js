@@ -1,5 +1,5 @@
-const CACHE_NAME = "maison-assistant-v34";
-const APP_ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./recipes-data.js", "./seasonal-recipes.js", "./sync-config.js", "./sync.js", "./manifest.webmanifest"];
+const CACHE_NAME = "maison-assistant-v35";
+const APP_ASSETS = ["./", "./index.html", "./styles.css", "./app.js", "./recipes-data.js", "./seasonal-recipes.js", "./sync-config.js", "./sync.js", "./manifest.webmanifest", "./bubble-icon.svg", "./bubble-icon.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_ASSETS)));
   self.skipWaiting();
