@@ -1,26 +1,20 @@
 # Gestion de la maison
 
-Assistant domestique pour suivre les stocks, organiser les courses, planifier les menus et cuisiner les recettes de son carnet.
+Application personnelle de gestion des stocks, des courses, des menus et des recettes.
 
-## Structure
+## Données
 
-- `netlify-deploy/` contient l’application et sa fonction Netlify de synchronisation.
-- `netlify-deploy/initial-data.js` contient l’état actuel de l’application comme données de départ pour un navigateur vierge. Une installation qui a déjà des données locales les conserve.
-- Le dépôt est privé, car cet état contient l’inventaire et les listes personnelles du foyer.
+Les données sont enregistrées automatiquement dans le stockage local du navigateur sur cet ordinateur. Elles ne sont envoyées à aucun service en ligne et ne se synchronisent pas avec le téléphone. Pour les sauvegarder, cliquez sur le bouton 💾 en haut de l’application et téléchargez le fichier JSON. Le même bouton permet de restaurer une sauvegarde.
 
-## Build local
+`initial-data.js` fournit les données de départ lorsqu’un navigateur ne possède encore aucune donnée. Il ne remplace pas un état local déjà enregistré.
 
-Dans `netlify-deploy/` :
+## Générer les fichiers statiques
+
+Dans le dossier `application-pc/`, exécuter :
 
 ```sh
-pnpm install --frozen-lockfile
-pnpm run build
+npm run build
 ```
 
-La sortie statique est générée dans `netlify-deploy/dist/`.
-
-## Déploiement Netlify depuis GitHub
-
-Configurer `netlify-deploy/` comme répertoire de base du projet Netlify. Le fichier `netlify.toml` y définit la commande de build, le répertoire publié et la fonction de synchronisation.
-
+Les fichiers sont générés dans `application-pc/dist/`.
 
