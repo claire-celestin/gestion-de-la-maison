@@ -24,6 +24,8 @@ jobs:
         run: node application-pc/scripts/build-static.mjs
       - name: Préparer GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - name: Téléverser les fichiers
         uses: actions/upload-pages-artifact@v3
         with:
