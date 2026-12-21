@@ -2,8 +2,6 @@
   "name": "gestion-de-la-maison",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.25.0",
-  "scripts": { "build": "node scripts/build-netlify.mjs" },
-  "dependencies": { "@netlify/blobs": "^11.1.9" }
+  "scripts": { "build": "node scripts/build-static.mjs" }
 }
 
