@@ -1,17 +1,4 @@
-MISE EN LIGNE DE GESTION DE LA MAISON
+APPLICATION LOCALE — GESTION DE LA MAISON
 
-1. Connectez-vous à Netlify dans votre navigateur.
-2. Ouvrez https://app.netlify.com/drop
-3. Depuis l’Explorateur Windows, déposez le dossier complet « netlify-deploy » dans la zone de dépôt. Ne déposez pas seulement « dist » : la fonction de stockage est dans « netlify/functions ».
-4. Attendez la fin du déploiement. Netlify lit netlify.toml, construit le site, puis publie l’application et sa fonction.
-5. Si Netlify demande la visibilité du projet, choisissez Public pour que le lien s’ouvre sur votre téléphone sans connexion Netlify.
-6. Copiez le lien netlify.app et ouvrez-le sur votre PC et votre téléphone.
-
-PREMIÈRE IMPORTATION DES DONNÉES
-
-Sur l’application actuellement ouverte en file://, cliquez sur le nuage puis « Sauvegarder sur cet appareil ». Sur le nouveau lien Netlify, cliquez sur le nuage puis « Restaurer une sauvegarde ». Le premier transfert vers le Blob est ensuite proposé. Une fois importées, les données partagées sont visibles sur les deux appareils.
-
-ACCÈS
-
-Comme demandé, il n’y a ni compte utilisateur ni mot de passe dans l’application. Toute personne qui connaît le lien peut consulter et modifier les données.
+Ouvrez index.html depuis le dossier dist, ou servez ce dossier avec un serveur local statique. Les données sont conservées dans le navigateur de cet ordinateur.
 
