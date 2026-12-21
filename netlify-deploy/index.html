@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f7f2" />
+  <meta name="description" content="Votre assistant pour les stocks, les courses et les repas." />
+  <title>Gestion de la maison</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#accueil"><span class="brand-mark">m</span><span>maison<span class="brand-dot">.</span><small>ASSISTANT DU QUOTIDIEN</small></span></a>
+      <p class="nav-caption">VOTRE MAISON</p>
+      <nav class="main-nav" aria-label="Navigation principale">
+        <button data-view="accueil" class="nav-item active"><span>⌂</span> Accueil</button>
+        <button data-view="stocks" class="nav-item"><span>▤</span> Mes stocks <i id="low-nav-count"></i></button>
+        <button data-view="courses" class="nav-item"><span>🛒</span> Courses <i id="shop-nav-count"></i></button>
+        <button data-view="menus" class="nav-item"><span>▦</span> Menus</button>
+        <button data-view="batch" class="nav-item"><span>◷</span> Batch cooking</button>
+        <button data-view="restes" class="nav-item"><span>♻</span> Restes</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="avatar">C</span><span><b>Mon foyer</b><small>Données sur cet appareil</small></span><span class="green-dot"></span></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark">m</span> maison.</div><div class="topbar-right"><span class="today-label" id="today-label"></span><button class="icon-button" id="sync-open" aria-label="Synchronisation">☁</button><button class="icon-button" id="quick-add" aria-label="Ajouter un produit">＋</button><span class="avatar small-avatar">C</span></div></header>
+      <div id="view-root" class="view-root"></div>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="Navigation mobile">
+    <button data-view="accueil" class="active"><span>⌂</span>Accueil</button><button data-view="stocks"><span>▤</span>Stocks</button><button data-view="courses"><span>🛒</span>Courses</button><button data-view="menus"><span>▦</span>Menus</button><button data-view="batch"><span>◷</span>Batch</button><button data-view="restes"><span>♻</span>Restes</button>
+  </nav>
+  <div id="modal-root"></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="recipes-data.js"></script>
+  <script src="seasonal-recipes.js"></script>
+  <script src="recipe-ocr.js"></script>
+  <script src="sync-config.js"></script>
+  <script src="sync.js"></script>
+  <script src="initial-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
